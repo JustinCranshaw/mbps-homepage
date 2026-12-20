@@ -17,6 +17,27 @@
   padding: 130px 0 56px 0;
 }
 
+/* The seasonal banner reserves its own space above the hero content. */
+.hero:has(.open-house-banner) {
+  height: auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 70px;
+  gap: 24px;
+}
+
+.hero .open-house-banner {
+  position: relative;
+  top: auto;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.hero:has(.open-house-banner) .hero-content {
+  margin-block: auto;
+  flex-shrink: 0;
+}
+
 /* Watercolor Paint Background */
 .paint-bg {
   position: absolute;

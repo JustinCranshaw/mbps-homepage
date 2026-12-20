@@ -447,6 +447,36 @@
   overflow-wrap: anywhere; /* prevent long words from pushing layout */
 }
 
+/* Land acknowledgement */
+.land-acknowledgement {
+  max-width: 780px;
+  margin: 28px auto 40px;
+  padding: clamp(20px, 3vw, 32px) 24px;
+  background: var(--off-white);
+  border-left: 3px solid var(--fern);
+  border-radius: 0 12px 12px 0;
+}
+
+.land-acknowledgement h3 {
+  font-family: var(--font-body);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--old-growth);
+  margin: 0 0 12px;
+}
+
+.land-acknowledgement .body-text {
+  margin: 0;
+  hyphens: none;
+}
+
+@media (max-width: 768px) {
+  .land-acknowledgement {
+    margin-bottom: 24px;
+  }
+}
+
 /* Enrollment intro paragraph left-aligned under centered title */
 #enrollment .enrollment-intro {
   text-align: center;
@@ -486,6 +516,10 @@
   justify-content: center;
   gap: 12px;
   margin-bottom: 16px;
+}
+
+.open-house-header h3 {
+  text-wrap: balance;
 }
 
 .open-house-header .open-house-icon {
