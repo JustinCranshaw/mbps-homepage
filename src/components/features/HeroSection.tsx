@@ -15,8 +15,7 @@ const HeroSection = () => {
   }
   return (
     <section className="hero">
-      {/* Open House Banner — hidden until next open house season */}
-      {false && <OpenHouseBanner />}
+      <OpenHouseBanner />
       
       {/* Paint-inspired background */}
       <div className="paint-bg"></div>

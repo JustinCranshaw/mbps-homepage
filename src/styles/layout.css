@@ -447,6 +447,32 @@
   overflow-wrap: anywhere; /* prevent long words from pushing layout */
 }
 
+/* Land acknowledgement: slim full-width strip on the shared .section-forest band */
+.section.land-acknowledgement {
+  padding-block: clamp(var(--space-5xl), 6vw, var(--space-6xl)); /* shallower than a full section */
+}
+
+.land-acknowledgement__title {
+  font-family: var(--font-body);
+  font-weight: var(--weight-bold);
+  font-size: 1.125rem;
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-md);
+}
+
+.land-acknowledgement .body-text {
+  max-width: 60ch; /* same measure as .section-lede */
+  margin: 0 auto;
+  hyphens: none; /* never break the Nations' names */
+  text-wrap: balance;
+}
+
+/* Keep the name and its English form on one line */
+.land-acknowledgement__name {
+  white-space: nowrap;
+}
+
 /* Enrollment intro paragraph left-aligned under centered title */
 #enrollment .enrollment-intro {
   text-align: center;
@@ -486,6 +512,10 @@
   justify-content: center;
   gap: 12px;
   margin-bottom: 16px;
+}
+
+.open-house-header h3 {
+  text-wrap: balance;
 }
 
 .open-house-header .open-house-icon {

@@ -1,19 +1,24 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
-const BANNER_DISMISSED_KEY = 'openHouseBannerDismissed'
+const BANNER_DISMISSED_KEY = 'openHouseBannerDismissed2027'
 
 const OpenHouseBanner = () => {
-  const [isDismissed, setIsDismissed] = useState(true) // Start hidden to prevent flash
-
-  useEffect(() => {
-    const dismissed = sessionStorage.getItem(BANNER_DISMISSED_KEY)
-    setIsDismissed(dismissed === 'true')
-  }, [])
+  const [isDismissed, setIsDismissed] = useState(() => {
+    try {
+      return sessionStorage.getItem(BANNER_DISMISSED_KEY) === 'true'
+    } catch {
+      return false
+    }
+  })
 
   const handleDismiss = () => {
     setIsDismissed(true)
-    sessionStorage.setItem(BANNER_DISMISSED_KEY, 'true')
+    try {
+      sessionStorage.setItem(BANNER_DISMISSED_KEY, 'true')
+    } catch {
+      // Dismiss the banner for the current page when session storage is unavailable.
+    }
   }
 
   if (isDismissed) return null
@@ -24,9 +29,9 @@ const OpenHouseBanner = () => {
         <span className="open-house-banner-label">✨ Open House</span>
         <span className="open-house-banner-divider">|</span>
         <span className="open-house-banner-dates">
-          <span className="open-house-date">Sat, Jan 31, 10am–12pm</span>
+          <span className="open-house-date">Sat, Jan 30, 10am–12pm</span>
           <span className="open-house-banner-dot">•</span>
-          <span className="open-house-date">Sat, Feb 7, 10am–12pm</span>
+          <span className="open-house-date">Sat, Feb 6, 10am–12pm</span>
         </span>
         <Link to="/#enrollment" className="open-house-banner-cta">
           Learn More
