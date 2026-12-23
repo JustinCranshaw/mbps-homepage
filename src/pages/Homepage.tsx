@@ -2,6 +2,7 @@
 import HeroSection from '../components/features/HeroSection'
  
 import AboutSection from '../components/features/AboutSection'
+import LandAcknowledgement from '../components/features/LandAcknowledgement'
 import ScenicDivider from '../components/features/ScenicDivider'
 import dividerTop from '../assets/images/divider_kabota_bridge.jpg'
 import dividerMaypole from '../assets/images/divider_maypole.jpg'
@@ -35,6 +36,9 @@ const Homepage = () => {
       {/* Main Content */}
       <main id="main-content">
         {/* Welcome Section removed to avoid restating hero content */}
+
+        {/* Land acknowledgement strip */}
+        <LandAcknowledgement />
 
         {/* Philosophy Preview */}
         <Section id="philosophy" variant="mist" elevation="both">

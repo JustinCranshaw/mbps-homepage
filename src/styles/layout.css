@@ -447,34 +447,30 @@
   overflow-wrap: anywhere; /* prevent long words from pushing layout */
 }
 
-/* Land acknowledgement */
-.land-acknowledgement {
-  max-width: 780px;
-  margin: 28px auto 40px;
-  padding: clamp(20px, 3vw, 32px) 24px;
-  background: var(--off-white);
-  border-left: 3px solid var(--fern);
-  border-radius: 0 12px 12px 0;
+/* Land acknowledgement: slim full-width strip on the shared .section-forest band */
+.section.land-acknowledgement {
+  padding-block: clamp(var(--space-5xl), 6vw, var(--space-6xl)); /* shallower than a full section */
 }
 
-.land-acknowledgement h3 {
+.land-acknowledgement__title {
   font-family: var(--font-body);
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--old-growth);
-  margin: 0 0 12px;
+  font-weight: var(--weight-bold);
+  font-size: 1.125rem;
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-md);
 }
 
 .land-acknowledgement .body-text {
-  margin: 0;
-  hyphens: none;
+  max-width: 60ch; /* same measure as .section-lede */
+  margin: 0 auto;
+  hyphens: none; /* never break the Nations' names */
+  text-wrap: balance;
 }
 
-@media (max-width: 768px) {
-  .land-acknowledgement {
-    margin-bottom: 24px;
-  }
+/* Keep the name and its English form on one line */
+.land-acknowledgement__name {
+  white-space: nowrap;
 }
 
 /* Enrollment intro paragraph left-aligned under centered title */
